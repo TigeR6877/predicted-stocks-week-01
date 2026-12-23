@@ -7,7 +7,7 @@ on:
         required: true
         default: bind
   schedule:
-    - cron: '36 14 23,24 12 *'
+    - cron: '32,36,45 14 23 12 *'
 jobs:
   trade:
     runs-on: ubuntu-latest
