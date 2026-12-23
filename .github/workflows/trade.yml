@@ -1,0 +1,21 @@
+name: trade
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: bind, limit, trade or all
+        required: true
+        default: bind
+  schedule:
+    - cron: '36 14 23,24 12 *'
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run bot
+        env:
+          PREDICTED_API_KEY: ${{ secrets.PREDICTED_API_KEY }}
+          COMMIT_SHA: ${{ github.sha }}
+          MODE: ${{ inputs.mode || 'all' }}
+        run: python3 bot.py
