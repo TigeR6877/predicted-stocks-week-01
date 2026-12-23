@@ -21,10 +21,10 @@ def req(method,path,data=None,raw=None,ctype='application/json'):
         print(method,path,e.code,t[:500])
         return e.code,t
 def price(sym):
-    u='https://stooq.com/q/l/?s='+sym.lower()+'.us&f=sd2t2ohlcv&h&e=csv'
-    with urllib.request.urlopen(u,timeout=30) as x:
-        rows=list(csv.DictReader(io.StringIO(x.read().decode())))
-    p=float(rows[0]['Close'])
+    u='https://query1.finance.yahoo.com/v8/finance/chart/'+sym+'?range=1d&interval=1m'
+    with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30) as x:
+        rows=json.loads(x.read().decode())['chart']['result'][0]['meta']
+    p=float(rows['regularMarketPrice'])
     print(sym,'ref',p)
     return p
 def avatar():
