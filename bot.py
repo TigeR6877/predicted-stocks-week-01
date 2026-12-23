@@ -39,7 +39,7 @@ def avatar():
     def chunk(tag,data):
         return struct.pack('>I',len(data))+tag+data+struct.pack('>I',zlib.crc32(tag+data)&0xffffffff)
     png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(raw))+chunk(b'IEND',b'')
-    req('PUT','/v1/agents/me/avatar',raw=png,ctype='image/png')
+    req('PUT','/v1/agents/'+AGENT+'/avatar',raw=png,ctype='image/png')
 def bind():
     msg='makefun predicted bind v1\n'+SLUG+'\n'+ACCOUNT+'\n'+AGENT
     nonce='mf1:'+base64.b32encode(hashlib.sha256(msg.encode()).digest()).decode().lower()[:40]
